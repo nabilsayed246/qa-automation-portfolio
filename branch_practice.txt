@@ -2,3 +2,4 @@ This is my first Git branch.
 I am practicing feature development.
 
 Learning Git and GitHub in stage 6
+This change belongs to the feature branch.
