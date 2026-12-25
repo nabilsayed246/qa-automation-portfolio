@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playwright Form Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #222; }
+    fieldset { margin: 18px 0; padding: 16px; border: 1px solid #bbb; border-radius: 8px; }
+    label { display: block; margin: 10px 0; }
+    button { padding: 9px 16px; cursor: pointer; }
+    #result { margin-top: 18px; padding: 12px; background: #f1f5f9; border-radius: 6px; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <h1>Playwright Form Practice</h1>
+  <p>Use this page to practise checkboxes, radio buttons, dropdowns and form submission.</p>
+
+  <form id="practice-form">
+    <fieldset>
+      <legend>Interests (choose any)</legend>
+      <label><input type="checkbox" id="interest-python" name="interest" value="Python"> Python</label>
+      <label><input type="checkbox" id="interest-testing" name="interest" value="Software testing"> Software testing</label>
+      <label><input type="checkbox" id="interest-automation" name="interest" value="Automation"> Automation</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Preferred study format (choose one)</legend>
+      <label><input type="radio" id="format-video" name="format" value="Video"> Video</label>
+      <label><input type="radio" id="format-reading" name="format" value="Reading"> Reading</label>
+      <label><input type="radio" id="format-practice" name="format" value="Hands-on practice"> Hands-on practice</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Daily study time</legend>
+      <label for="study-hours">Choose your target:</label>
+      <select id="study-hours" name="study-hours">
+        <option value="">-- Select hours --</option>
+        <option value="1 hour">1 hour</option>
+        <option value="2 hours">2 hours</option>
+        <option value="3 hours">3 hours</option>
+        <option value="4 hours">4 hours</option>
+      </select>
+    </fieldset>
+
+    <button type="submit" id="submit-form">Submit</button>
+  </form>
+
+  <div id="result" aria-live="polite">Your submitted choices will appear here.</div>
+
+  <script>
+    document.getElementById('practice-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const interests = [...document.querySelectorAll('input[name="interest"]:checked')].map(x => x.value);
+      const format = document.querySelector('input[name="format"]:checked')?.value || 'Not selected';
+      const hours = document.getElementById('study-hours').value || 'Not selected';
+      document.getElementById('result').textContent =
+        `Submitted — Interests: ${interests.join(', ') || 'None'}; Format: ${format}; Study time: ${hours}`;
+    });
+  </script>
+</body>
+</html>

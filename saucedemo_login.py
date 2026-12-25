@@ -1,0 +1,75 @@
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+    p.selectors.set_test_id_attribute("data-test")
+    browser=p.chromium.launch(headless=False,slow_mo=700)
+    context_a=browser.new_context()
+    page_a=context_a.new_page()
+    page_a.goto("https://www.saucedemo.com")
+
+    username=page_a.get_by_placeholder("Username")
+    username.fill("standard_user")
+    print("Username entered:",username.input_value())
+    username.clear()
+    print("Username after clearing",username.input_value())
+    username.press_sequentially("standard_user",delay=100)
+    print("Username type seq",username.input_value())
+   #username.clear()
+    username.press("Tab")
+    print("Focused element:",page_a.evaluate("document.activeElement.placeholder"))
+    password=page_a.get_by_placeholder("Password")
+    password.press("Shift+Tab")
+    print("Focused element:",page_a.evaluate("document.activeElement.placeholder"))
+    password=page_a.get_by_placeholder("Password")
+    password.fill("secret_sauce")
+    password.press("Enter")
+    print("Current URL",page_a.url)
+    # login=page_a.get_by_role("button",name="Login")
+    # login.click()
+    # print("Page title:",page_a.title())
+    # print("Current URL:",page_a.url)
+    # #page_a.pause()
+    # products_heading=page_a.get_by_test_id("title")
+    # expect(products_heading).to_be_visible()
+    # print("Number of matching elements",products_heading.count())
+    # assert products_heading.count()==1
+    # add_buttons=page_a.get_by_role("button",name="Add to cart")
+    # print("Add to cart buttons:",add_buttons.count())
+    # third_button=add_buttons.nth(2)
+    # third_button.click()
+    # cart_badge=page_a.locator(".shopping_cart_badge")
+    # print("Cart quantity:",cart_badge.inner_text())
+    # #assert cart_badge.inner_text()=="1"
+    # expect(cart_badge).to_have_text("1")
+    # backpack=page_a.locator(".inventory_item").filter(
+    #     has_text="Sauce Labs Backpack")
+    # backpack_button=backpack.get_by_role("button",name="Add to cart")
+    # print("Backpack button count:",backpack_button.count())
+    # backpack_button.click()
+    # print("2nd Cart quantity:",cart_badge.inner_text())
+    
+    # remove_backpack=backpack.get_by_role("button",name="Remove")
+    # expect(remove_backpack).to_have_text("Remove")
+    # remove_backpack.click()
+    # expect(cart_badge).to_have_text("1")
+    # print("3rd Cart quantity:",cart_badge.inner_text())
+    # all_products=page_a.locator(".inventory_item_name")
+    # print("Number of items:",all_products.count())
+    # print("The first product",all_products.first.inner_text())
+    # print("The last product",all_products.last.inner_text())
+    # all_products_2=page_a.locator(".inventory_item_name")
+    # print("The second is ",all_products_2.nth(1).inner_text())
+    # print("The fourth is ",all_products_2.nth(3).inner_text())
+    # assert all_products_2.count()==6
+    # expect (all_products_2).to_have_count(6)
+
+
+    # backpack_2=page_a.locator(".inventory_item").filter(
+    #     has_text="Sauce Labs Backpack")
+    # button=backpack_2.get_by_role("button",name="Add to cart")
+    # button.click()
+    # cart=page_a.locator(".shopping_cart_badge")
+    # expect(cart).to_have_text("2")
+    # print("Cart is",cart.inner_text())
+
+
+

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Pytest
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Editor
+.vscode/
+# Nested virtual environments
+**/.venv/
