@@ -1,0 +1,1 @@
+This repository contains my Python QA automation practice.
