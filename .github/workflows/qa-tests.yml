@@ -33,3 +33,4 @@ jobs:
         with:
           name: pytest-html-report
           path: report.html
+          retention-days: 14
