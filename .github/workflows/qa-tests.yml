@@ -25,4 +25,4 @@ jobs:
       - name: Install Playwright browsers
         run: python -m playwright install --with-deps chromium
       - name: Run tests
-        run: pytest
+        run: pytest --html=report.html --self-contained-html
